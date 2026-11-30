@@ -443,3 +443,41 @@ See also Rich's sister project, [Textual](https://github.com/Textualize/textual)
 [Toad](https://github.com/batrachianai/toad) is a unified interface for agentic coding. Built with Rich and Textual.
 
 ![toad](https://github.com/user-attachments/assets/6678b707-1aeb-420f-99ad-abfcd4356771)
+
+
+## Building from source and running tests
+
+
+## My section
+To build Rich from source and run its test suite:
+
+1. Clone the repository and move into it:
+
+```sh
+git clone https://github.com/Textualize/rich.git
+```
+
+2. Create and activate a virtual environment:
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate        
+```
+
+3. Install Rich in editable mode with the test dependencies:
+
+```sh
+pip install -e . pytest attrs
+pip install -U pygments
+```
+
+4. Run the tests:
+
+```sh
+TERM=unknown pytest tests/ -q
+```
+
+**Notes**
+
+- Use Pygments 2.21 or newer. Older versions gives some tokens differently and cause failures.
+- Keep the project in a folder whose path has no spaces. A space in the path makes `tests/test_log.py::test_log` fail. This was an original issue this repo had since the 1st assignment. 
