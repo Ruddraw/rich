@@ -750,6 +750,16 @@ class Table(JupyterMixin):
         )
         return measurement
 
+    @staticmethod
+    def _row_needs_separator(
+        is_last_row: bool, 
+        is_header_row: bool, 
+        is_row_above_footer: bool
+    ) -> bool:
+        #Check if a separator line should be drawn below a row.
+        return not (is_last_row or is_header_row or is_row_above_footer)
+
+    
     def _render(
         self, console: "Console", options: "ConsoleOptions", widths: list[int]
     ) -> "RenderResult":
@@ -916,11 +926,7 @@ class Table(JupyterMixin):
             # row_cells includes the footer, so index len - 2 is the last body row
             is_row_above_footer = show_footer and index >= len(row_cells) - 2
             if _box and (show_lines or leading or end_section):
-                if (
-                    not last
-                    and not is_row_above_footer
-                    and not (show_header and header_row)
-                ):
+                if self._row_needs_separator(last, header_row, is_row_above_footer):
                     if leading:
                         yield _Segment(
                             _box.get_row(
